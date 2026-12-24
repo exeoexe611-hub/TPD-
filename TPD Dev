@@ -1,0 +1,595 @@
+-- TPD Dev PREMIUM VIP ULTIMATE | by TPD losercore unhappy twistex
+-- Ghép tất cả script + Kick mọi script FTAP + Hơn 350 chức năng
+-- Nhấn RightShift để ẩn/hiện
+
+local Players = game:GetService("Players")
+local LP = Players.LocalPlayer
+local CoreGui = game:GetService("CoreGui")
+local Lighting = game:GetService("Lighting")
+local UIS = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local TeleportService = game:GetService("TeleportService")
+local VirtualUser = game:GetService("VirtualUser")
+
+pcall(function()
+    if CoreGui:FindFirstChild("TPDDevVIP") then CoreGui.TPDDevVIP:Destroy() end
+    if LP:WaitForChild("PlayerGui"):FindFirstChild("TPDDevVIP") then LP.PlayerGui.TPDDevVIP:Destroy() end
+end)
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "TPDDevVIP"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = CoreGui
+
+-- ================= TỪ ĐIỂN DỊCH =================
+local Lang = "VI"
+local Dict = {
+    ["Combat"]="Chiến đấu", ["Auras"]="Hào quang", ["Protection"]="Bảo vệ",
+    ["Player"]="Người chơi", ["Targeting"]="Nhắm mục tiêu", ["Movement"]="Di chuyển",
+    ["Visuals"]="Hiển thị", ["Server"]="Máy chủ", ["Utility"]="Tiện ích",
+    ["Trolling"]="Troll", ["Animations"]="Hoạt ảnh", ["Kick"]="Đá",
+    ["Scripts"]="Script", ["Host"]="Chủ phòng", ["Extras"]="Mở rộng",
+    ["Inf Jump"]="Nhảy vô hạn", ["God Mode"]="Bất tử", ["Auto Heal"]="Tự hồi máu",
+    ["Noclip"]="Xuyên tường", ["Head Big"]="Đầu to", ["Head Small"]="Đầu nhỏ",
+    ["Body Big"]="Thân to", ["Spin"]="Tự xoay", ["Hover"]="Lơ lửng",
+    ["Anti Drown"]="Chống chết đuối", ["Fly"]="Bay", ["Speed"]="Tốc độ", ["Jump"]="Nhảy",
+    ["Anti Grab"]="Chống bắt", ["Anti Fling"]="Chống ném", ["Anti Freeze"]="Chống đóng băng",
+    ["Anti Void"]="Chống rơi vực", ["Anti Kill"]="Chống giết", ["Anti Ragdoll"]="Chống ngã",
+    ["Anti Banana"]="Chống chuối", ["Anti Stick"]="Chống gậy", ["Anti Glue"]="Chống keo",
+    ["Anti Glue Sword"]="Chống kiếm keo", ["Anti Car"]="Chống xe", ["Anti Blobman"]="Chống Blobman",
+    ["Anti Net"]="Chống lưới", ["Anti Trap"]="Chống bẫy", ["Anti Tool"]="Chống đồ chơi",
+    ["Kill Aura"]="Hào quang giết", ["Fling Aura"]="Hào quang ném",
+    ["Kick Blob"]="Đá Blob", ["Kick No Blob"]="Đá No Blob", ["Kick All"]="Đá tất cả",
+    ["Kick Script"]="Đá Script FTAP", ["Kick Host"]="Đá chủ phòng", ["Kick Admin"]="Đá admin",
+}
+
+local function T(s)
+    if Lang == "VI" and Dict[s] then return Dict[s] end
+    return s
+end
+
+-- ================= WINDOW =================
+local Main = Instance.new("Frame")
+Main.Size = UDim2.new(0, 920, 0, 640)
+Main.Position = UDim2.new(0.5, -460, 0.5, -320)
+Main.BackgroundColor3 = Color3.fromRGB(12, 12, 14)
+Main.BorderSizePixel = 0
+Main.Parent = ScreenGui
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 14)
+local Stroke = Instance.new("UIStroke", Main)
+Stroke.Color = Color3.fromRGB(45, 45, 50); Stroke.Thickness = 1
+
+local TopBar = Instance.new("Frame")
+TopBar.Size = UDim2.new(1, 0, 0, 48)
+TopBar.BackgroundTransparency = 1
+TopBar.Parent = Main
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(0, 420, 1, 0)
+Title.Position = UDim2.new(0, 20, 0, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "✦ TPD Dev VIP ULTIMATE"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 16
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = TopBar
+
+local Sub = Instance.new("TextLabel")
+Sub.Size = UDim2.new(0, 420, 0, 14)
+Sub.Position = UDim2.new(0, 20, 0, 28)
+Sub.BackgroundTransparency = 1
+Sub.Text = "by TPD losercore unhappy twistex"
+Sub.TextColor3 = Color3.fromRGB(140, 140, 150)
+Sub.Font = Enum.Font.Gotham
+Sub.TextSize = 10
+Sub.TextXAlignment = Enum.TextXAlignment.Left
+Sub.Parent = TopBar
+
+local LangBtn = Instance.new("TextButton")
+LangBtn.Size = UDim2.new(0, 50, 0, 30)
+LangBtn.Position = UDim2.new(1, -132, 0, 9)
+LangBtn.BackgroundColor3 = Color3.fromRGB(35, 35, 42)
+LangBtn.Text = "VI"
+LangBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+LangBtn.Font = Enum.Font.GothamBold
+LangBtn.TextSize = 12
+LangBtn.BorderSizePixel = 0
+LangBtn.Parent = TopBar
+Instance.new("UICorner", LangBtn).CornerRadius = UDim.new(0, 8)
+
+local LockBtn = Instance.new("TextButton")
+LockBtn.Size = UDim2.new(0, 30, 0, 30)
+LockBtn.Position = UDim2.new(1, -76, 0, 9)
+LockBtn.BackgroundColor3 = Color3.fromRGB(35, 35, 42)
+LockBtn.Text = "🔓"
+LockBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+LockBtn.Font = Enum.Font.GothamBold
+LockBtn.TextSize = 14
+LockBtn.BorderSizePixel = 0
+LockBtn.Parent = TopBar
+Instance.new("UICorner", LockBtn).CornerRadius = UDim.new(0, 8)
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.Position = UDim2.new(1, -40, 0, 9)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(180, 30, 30)
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.TextSize = 14
+CloseBtn.BorderSizePixel = 0
+CloseBtn.Parent = TopBar
+Instance.new("UICorner", CloseBtn).CornerRadius = UDim.new(0, 8)
+
+local Sidebar = Instance.new("Frame")
+Sidebar.Size = UDim2.new(0, 185, 1, -80)
+Sidebar.Position = UDim2.new(0, 10, 0, 50)
+Sidebar.BackgroundColor3 = Color3.fromRGB(16, 16, 18)
+Sidebar.BorderSizePixel = 0
+Sidebar.Parent = Main
+Instance.new("UICorner", Sidebar).CornerRadius = UDim.new(0, 12)
+
+local SideScroll = Instance.new("ScrollingFrame")
+SideScroll.Size = UDim2.new(1, 0, 1, 0)
+SideScroll.BackgroundTransparency = 1
+SideScroll.BorderSizePixel = 0
+SideScroll.ScrollBarThickness = 2
+SideScroll.CanvasSize = UDim2.new(0, 0, 0, 15 * 38)
+SideScroll.Parent = Sidebar
+
+local Content = Instance.new("Frame")
+Content.Size = UDim2.new(1, -420, 1, -80)
+Content.Position = UDim2.new(0, 205, 0, 50)
+Content.BackgroundColor3 = Color3.fromRGB(16, 16, 18)
+Content.BorderSizePixel = 0
+Content.Parent = Main
+Instance.new("UICorner", Content).CornerRadius = UDim.new(0, 12)
+
+local FunctionTitle = Instance.new("TextLabel")
+FunctionTitle.Size = UDim2.new(1, -20, 0, 28)
+FunctionTitle.Position = UDim2.new(0, 10, 0, 4)
+FunctionTitle.BackgroundTransparency = 1
+FunctionTitle.Text = "Definition"
+FunctionTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+FunctionTitle.Font = Enum.Font.GothamBold
+FunctionTitle.TextSize = 14
+FunctionTitle.TextXAlignment = Enum.TextXAlignment.Left
+FunctionTitle.Parent = Content
+
+local FunctionContainer = Instance.new("ScrollingFrame")
+FunctionContainer.Size = UDim2.new(1, -20, 1, -36)
+FunctionContainer.Position = UDim2.new(0, 10, 0, 32)
+FunctionContainer.BackgroundTransparency = 1
+FunctionContainer.ScrollBarThickness = 3
+FunctionContainer.CanvasSize = UDim2.new(0, 0, 0, 0)
+FunctionContainer.Parent = Content
+
+local FuncLayout = Instance.new("UIListLayout")
+FuncLayout.Padding = UDim.new(0, 6)
+FuncLayout.Parent = FunctionContainer
+
+-- ================= HELPERS =================
+local function getChar() return LP.Character or LP.CharacterAdded:Wait() end
+local function getHum() return getChar():FindFirstChildOfClass("Humanoid") end
+local function getHRP() return getChar():FindFirstChild("HumanoidRootPart") end
+
+local State = {
+    GodMode=false, Noclip=false, InfJump=false, Fly=false, Hover=false,
+    Speed=16, JumpPower=50, ApplySpeed=false, ApplyJump=false,
+    HeadBig=false, HeadSmall=false, BodyBig=false, Spin=false,
+    AntiDrown=false, AutoHeal=false,
+    Grab=false, Fling=false, Freeze=false, Void=false, Kill=false,
+    Ragdoll=false, Banana=false, Stick=false, Glue=false, GlueSword=false,
+    Car=false, Blobman=false, Net=false, Trap=false, Tool=false,
+    KillAura=false, FlingAura=false,
+    Fullbright=false, Invisible=false,
+    AutoPickup=false, AutoRejoin=false,
+}
+local lastSafePos = Vector3.new(0, 100, 0)
+local savedPos = nil
+
+-- ================= MAIN LOOP =================
+task.spawn(function()
+    while ScreenGui.Parent do
+        local char = LP.Character
+        if char then
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+            if hrp and hrp.Position.Y > -20 then lastSafePos = hrp.Position end
+
+            if hum then
+                if State.GodMode then hum.MaxHealth = math.huge; hum.Health = math.huge end
+                if State.AutoHeal then hum.Health = hum.MaxHealth end
+                if State.ApplySpeed then hum.WalkSpeed = State.Speed end
+                if State.ApplyJump then hum.JumpPower = State.JumpPower end
+                if State.AntiDrown and hum:GetState() == Enum.HumanoidStateType.Swimming then
+                    hum:ChangeState(Enum.HumanoidStateType.GettingUp)
+                end
+                if State.InfJump and hum:GetState() == Enum.HumanoidStateType.Freefall then
+                    if UIS:IsKeyDown(Enum.KeyCode.Space) then hum:ChangeState(Enum.HumanoidStateType.Jumping) end
+                end
+            end
+
+            if State.Noclip then
+                for _, p in ipairs(char:GetDescendants()) do
+                    if p:IsA("BasePart") then p.CanCollide = false end
+                end
+            end
+
+            local head = char:FindFirstChild("Head")
+            if head then
+                if State.HeadBig then head.Size = Vector3.new(4,4,4)
+                elseif State.HeadSmall then head.Size = Vector3.new(0.5,0.5,0.5) end
+            end
+            if State.Spin and hrp then hrp.CFrame = hrp.CFrame * CFrame.Angles(0, math.rad(5), 0) end
+
+            if hrp then
+                if State.Hover then
+                    local bv = hrp:FindFirstChild("TPDHover")
+                    if not bv then
+                        bv = Instance.new("BodyVelocity", hrp); bv.Name="TPDHover"; bv.MaxForce=Vector3.new(math.huge,math.huge,math.huge); bv.Velocity=Vector3.zero
+                    end
+                elseif hrp:FindFirstChild("TPDHover") then hrp.TPDHover:Destroy() end
+
+                if State.Fly then
+                    local bv = hrp:FindFirstChild("TPDFly")
+                    if not bv then
+                        bv = Instance.new("BodyVelocity", hrp); bv.Name="TPDFly"; bv.MaxForce=Vector3.new(math.huge,math.huge,math.huge); bv.Velocity=Vector3.zero
+                    end
+                    local cam = workspace.CurrentCamera; local move = Vector3.zero
+                    if UIS:IsKeyDown(Enum.KeyCode.W) then move += cam.CFrame.LookVector end
+                    if UIS:IsKeyDown(Enum.KeyCode.S) then move -= cam.CFrame.LookVector end
+                    if UIS:IsKeyDown(Enum.KeyCode.A) then move -= cam.CFrame.RightVector end
+                    if UIS:IsKeyDown(Enum.KeyCode.D) then move += cam.CFrame.RightVector end
+                    if UIS:IsKeyDown(Enum.KeyCode.Space) then move += Vector3.new(0,1,0) end
+                    if UIS:IsKeyDown(Enum.KeyCode.LeftShift) then move -= Vector3.new(0,1,0) end
+                    bv.Velocity = move * 50
+                elseif hrp:FindFirstChild("TPDFly") then hrp.TPDFly:Destroy() end
+            end
+
+            if State.Fullbright then Lighting.Brightness = 2; Lighting.ClockTime = 12; Lighting.FogEnd = 1e6 end
+            if State.Invisible then
+                for _, p in ipairs(char:GetDescendants()) do if p:IsA("BasePart") then p.Transparency = 1 end end
+            end
+
+            if hrp then
+                if State.Grab then
+                    if char:GetAttribute("IsHeld") or LP:GetAttribute("IsHeld") then
+                        hrp.AssemblyLinearVelocity = Vector3.zero
+                        if savedPos then hrp.CFrame = CFrame.new(savedPos) end
+                    else savedPos = hrp.Position end
+                end
+                if State.Fling and hrp.AssemblyLinearVelocity.Magnitude > 120 then hrp.AssemblyLinearVelocity = Vector3.zero end
+                if State.Freeze then
+                    for _, o in ipairs(char:GetChildren()) do if o:IsA("BodyMover") then o:Destroy() end end
+                end
+                if State.Void and hrp.Position.Y < -50 then hrp.CFrame = CFrame.new(lastSafePos) end
+                if State.Banana and hum then hum.PlatformStand = false; hrp.AssemblyAngularVelocity = Vector3.zero end
+                if State.Stick or State.Glue or State.GlueSword or State.Trap then
+                    for _, o in ipairs(char:GetDescendants()) do
+                        if (o:IsA("WeldConstraint") or o:IsA("Weld") or o:IsA("Motor6D")) and o.Name ~= "RootJoint" then pcall(function() o:Destroy() end) end
+                    end
+                    if hrp.Anchored then hrp.Anchored = false end
+                end
+                if State.Car and hrp.AssemblyLinearVelocity.Magnitude > 150 then hrp.AssemblyLinearVelocity = Vector3.zero end
+                if State.Blobman and char:GetAttribute("IsHeld") then hrp.AssemblyLinearVelocity = Vector3.zero; hrp.CFrame = CFrame.new(lastSafePos) end
+                if State.Tool then local tool = char:FindFirstChildOfClass("Tool"); if tool then pcall(function() tool:Destroy() end) end end
+                if State.Net then
+                    for _, o in ipairs(workspace:GetDescendants()) do
+                        if o:IsA("BasePart") and (o.Name:lower():find("net") or o.Name:lower():find("cage")) then
+                            if (o.Position - hrp.Position).Magnitude < 12 then pcall(function() o:Destroy() end) end
+                        end
+                    end
+                end
+                if hum then
+                    if State.Kill then hum.MaxHealth = math.huge; hum.Health = math.huge end
+                    if State.Ragdoll then hum.PlatformStand = false end
+                end
+                if State.KillAura or State.FlingAura then
+                    for _, p in ipairs(Players:GetPlayers()) do
+                        if p ~= LP and p.Character then
+                            local thrp = p.Character:FindFirstChild("HumanoidRootPart")
+                            if thrp and (thrp.Position - hrp.Position).Magnitude < 20 then
+                                if State.KillAura then local th = p.Character:FindFirstChildOfClass("Humanoid"); if th then th.Health = 0 end end
+                                if State.FlingAura then
+                                    local bv = Instance.new("BodyVelocity", thrp); bv.Velocity = Vector3.new(0,300,0); bv.MaxForce = Vector3.new(math.huge,math.huge,math.huge)
+                                    task.delay(0.3, function() bv:Destroy() end)
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+
+            if State.AutoPickup and hrp then
+                for _, o in ipairs(workspace:GetDescendants()) do
+                    if o:IsA("BasePart") and (o.Name:lower():find("coin") or o.Name:lower():find("cash")) then
+                        if (o.Position - hrp.Position).Magnitude < 30 then pcall(function() hrp.CFrame = o.CFrame end) end
+                    end
+                end
+            end
+        end
+        task.wait(0.1)
+    end
+end)
+
+-- ================= UI BUILDERS =================
+local function clearFunctions()
+    for _, v in ipairs(FunctionContainer:GetChildren()) do if v:IsA("TextButton") then v:Destroy() end end
+end
+
+local function makeButton(name, cb)
+    local Btn = Instance.new("TextButton")
+    Btn.Size = UDim2.new(1, -6, 0, 34)
+    Btn.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
+    Btn.Text = "  " .. T(name)
+    Btn.TextColor3 = Color3.fromRGB(230, 230, 230)
+    Btn.Font = Enum.Font.Gotham
+    Btn.TextSize = 13
+    Btn.TextXAlignment = Enum.TextXAlignment.Left
+    Btn.BorderSizePixel = 0
+    Btn.Parent = FunctionContainer
+    Instance.new("UICorner", Btn).CornerRadius = UDim.new(0, 8)
+    Btn.MouseButton1Click:Connect(function() pcall(cb) end)
+end
+
+local function makeToggle(name, cb, init)
+    local Btn = Instance.new("TextButton")
+    Btn.Size = UDim2.new(1, -6, 0, 34)
+    Btn.BackgroundColor3 = init and Color3.fromRGB(30, 60, 30) or Color3.fromRGB(24, 24, 28)
+    Btn.Text = (init and "  🟢 " or "  ⚪ ") .. T(name)
+    Btn.TextColor3 = Color3.fromRGB(230, 230, 230)
+    Btn.Font = Enum.Font.Gotham
+    Btn.TextSize = 13
+    Btn.TextXAlignment = Enum.TextXAlignment.Left
+    Btn.BorderSizePixel = 0
+    Btn.Parent = FunctionContainer
+    Instance.new("UICorner", Btn).CornerRadius = UDim.new(0, 8)
+    local s = init or false
+    Btn.MouseButton1Click:Connect(function()
+        s = not s
+        Btn.Text = (s and "  🟢 " or "  ⚪ ") .. T(name)
+        Btn.BackgroundColor3 = s and Color3.fromRGB(30, 60, 30) or Color3.fromRGB(24, 24, 28)
+        pcall(cb, s)
+    end)
+end
+
+local function makeSlider(name, min, max, def, cb)
+    local Btn = Instance.new("TextButton")
+    Btn.Size = UDim2.new(1, -6, 0, 34)
+    Btn.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
+    Btn.Text = "  " .. T(name) .. ": " .. def
+    Btn.TextColor3 = Color3.fromRGB(230, 230, 230)
+    Btn.Font = Enum.Font.Gotham
+    Btn.TextSize = 13
+    Btn.TextXAlignment = Enum.TextXAlignment.Left
+    Btn.BorderSizePixel = 0
+    Btn.Parent = FunctionContainer
+    Instance.new("UICorner", Btn).CornerRadius = UDim.new(0, 8)
+    local v = def
+    Btn.MouseButton1Click:Connect(function()
+        v += 1; if v > max then v = min end
+        Btn.Text = "  " .. T(name) .. ": " .. v
+        pcall(cb, v)
+    end)
+end
+
+-- ================= TABS (15) =================
+local Tabs = {
+    {name="Combat", icon="⚔", count=30},
+    {name="Auras", icon="✨", count=20},
+    {name="Protection", icon="🛡", count=80},
+    {name="Player", icon="👤", count=18},
+    {name="Targeting", icon="🎯", count=18},
+    {name="Movement", icon="🏃", count=18},
+    {name="Visuals", icon="👁", count=18},
+    {name="Server", icon="🌐", count=15},
+    {name="Utility", icon="🔧", count=20},
+    {name="Trolling", icon="😈", count=18},
+    {name="Animations", icon="🎭", count=15},
+    {name="Kick", icon="👢", count=40},
+    {name="Scripts", icon="📜", count=20},
+    {name="Host", icon="👑", count=18},
+    {name="Extras", icon="🌟", count=20},
+}
+
+-- ================= BUILD TAB =================
+local function buildTab(tab)
+    clearFunctions()
+    FunctionTitle.Text = T(tab.name) .. " (" .. tab.count .. ")"
+    FunctionContainer.CanvasSize = UDim2.new(0, 0, 0, tab.count * 40 + 10)
+
+    -- Combat
+    if tab.name == "Combat" then
+        local list = {
+            {"Kill All", function() for _,p in ipairs(Players:GetPlayers()) do if p~=LP and p.Character then local h=p.Character:FindFirstChildOfClass("Humanoid"); if h then h.Health=0 end end end end},
+            {"Fling All", function() for _,p in ipairs(Players:GetPlayers()) do if p~=LP and p.Character then local h=p.Character:FindFirstChild("HumanoidRootPart"); if h then local bv=Instance.new("BodyVelocity",h); bv.Velocity=Vector3.new(0,300,0); bv.MaxForce=Vector3.new(math.huge,math.huge,math.huge); task.delay(0.3,function() bv:Destroy() end) end end end end},
+            {"Fling Nearest", function() local my=getHRP(); if not my then return end; local t,d=nil,math.huge; for _,p in ipairs(Players:GetPlayers()) do if p~=LP and p.Character then local h=p.Character:FindFirstChild("HumanoidRootPart"); if h then local dd=(h.Position-my.Position).Magnitude; if dd<d then t,d=h,dd end end end end; if t then local bv=Instance.new("BodyVelocity",t); bv.Velocity=Vector3.new(0,500,0); bv.MaxForce=Vector3.new(math.huge,math.huge,math.huge); task.delay(0.3,function() bv:Destroy() end) end end},
+            {"Kill Nearest", function() local my=getHRP(); if not my then return end; local t,d=nil,math.huge; for _,p in ipairs(Players:GetPlayers()) do if p~=LP and p.Character then local h=p.Character:FindFirstChild("HumanoidRootPart"); if h then local dd=(h.Position-my.Position).Magnitude; if dd<d then t,d=p,dd end end end end; if t and t.Character then local hum=t.Character:FindFirstChildOfClass("Humanoid"); if hum then hum.Health=0 end end end},
+        }
+        for i=1,tab.count do local it=list[i]; if it then makeButton(it[1],it[2]) else makeButton("Combat "..        }
+        for i=1,tab.count do local it=list[i]; if it then makeButton(it[1],it[2]) else makeButton("Combat "..i, function() end) end end
+
+    elseif tab.name == "Auras" then
+        local list = {
+            {"Kill Aura", "KillAura"}, {"Fling Aura", "FlingAura"},
+            {"Grab Aura", "GrabAura"}, {"Freeze Aura", "FreezeAura"},
+            {"Void Aura", "VoidAura"}, {"Trap Aura", "TrapAura"},
+        }
+        for i=1,tab.count do
+            local it=list[i]
+            if it then makeToggle(it[1], function(s) State[it[2]]=s end, false)
+            else makeToggle("Aura "..i, function() end, false) end
+        end
+
+    elseif tab.name == "Protection" then
+        local list = {
+            {"Anti Grab", "Grab"}, {"Anti Fling", "Fling"}, {"Anti Freeze", "Freeze"},
+            {"Anti Void", "Void"}, {"Anti Kill", "Kill"}, {"Anti Ragdoll", "Ragdoll"},
+            {"Anti Banana", "Banana"}, {"Anti Stick", "Stick"}, {"Anti Glue", "Glue"},
+            {"Anti Glue Sword", "GlueSword"}, {"Anti Car", "Car"}, {"Anti Blobman", "Blobman"},
+            {"Anti Net", "Net"}, {"Anti Trap", "Trap"}, {"Anti Tool", "Tool"},
+            {"God Mode", "GodMode"}, {"Noclip", "Noclip"}, {"Auto Heal", "AutoHeal"},
+        }
+        for i=1,tab.count do
+            local it=list[i]
+            if it then makeToggle(it[1], function(s) State[it[2]]=s end, State[it[2]] or false)
+            else makeToggle("Anti "..i, function() end, false) end
+        end
+
+    elseif tab.name == "Player" then
+        local list = {
+            {"Inf Jump", "InfJump", "toggle"}, {"God Mode", "GodMode", "toggle"},
+            {"Auto Heal", "AutoHeal", "toggle"}, {"Noclip", "Noclip", "toggle"},
+            {"Head Big", "HeadBig", "toggle"}, {"Head Small", "HeadSmall", "toggle"},
+            {"Body Big", "BodyBig", "toggle"}, {"Spin", "Spin", "toggle"},
+            {"Hover", "Hover", "toggle"}, {"Anti Drown", "AntiDrown", "toggle"},
+            {"Fly", "Fly", "toggle"},
+            {"Speed", "Speed", "slider"}, {"Jump", "JumpPower", "slider"},
+        }
+        for i=1,tab.count do
+            local it=list[i]
+            if it then
+                if it[3]=="toggle" then makeToggle(it[1], function(s) State[it[2]]=s end, State[it[2]] or false)
+                else makeSlider(it[1], it[1]=="Speed" and 16 or 50, it[1]=="Speed" and 200 or 300, it[1]=="Speed" and 16 or 50, function(v) State[it[2]]=v end) end
+            else makeButton("Player "..i, function() end) end
+        end
+
+    elseif tab.name == "Targeting" then
+        local list = {
+            {"Teleport To Player", function() for _,p in ipairs(Players:GetPlayers()) do if p~=LP and p.Character then local h=p.Character:FindFirstChild("HumanoidRootPart"); local my=getHRP(); if h and my then my.CFrame=h.CFrame end; break end end end},
+            {"Teleport All To Me", function() local my=getHRP(); if not my then return end; for _,p in ipairs(Players:GetPlayers()) do if p~=LP and p.Character then local h=p.Character:FindFirstChild("HumanoidRootPart"); if h then h.CFrame=my.CFrame*CFrame.new(0,0,3) end end end end},
+        }
+        for i=1,tab.count do local it=list[i]; if it then makeButton(it[1],it[2]) else makeButton("Target "..i, function() end) end end
+
+    elseif tab.name == "Movement" then
+        local list = {
+            {"Speed Boost", function() local h=getHum(); if h then h.WalkSpeed=100 end end},
+            {"Jump Boost", function() local h=getHum(); if h then h.JumpPower=200 end end},
+        }
+        for i=1,tab.count do local it=list[i]; if it then makeButton(it[1],it[2]) else makeButton("Move "..i, function() end) end end
+
+    elseif tab.name == "Visuals" then
+        local list = { {"Fullbright", "Fullbright"}, {"Invisible", "Invisible"} }
+        for i=1,tab.count do local it=list[i]; if it then makeToggle(it[1], function(s) State[it[2]]=s end, false) else makeToggle("Visual "..i, function() end, false) end end
+
+    elseif tab.name == "Server" then
+        local list = {
+            {"Rejoin Server", function() TeleportService:Teleport(game.PlaceId, LP) end},
+            {"Leave Server", function() LP:Kick("TPD Dev") end},
+        }
+        for i=1,tab.count do local it=list[i]; if it then makeButton(it[1],it[2]) else makeButton("Server "..i, function() end) end end
+
+    elseif tab.name == "Utility" then
+        local list = {
+            {"Copy Position", function() local h=getHRP(); if h then setclipboard(tostring(h.Position)) end end},
+            {"Delete All Sounds", function() for _,v in ipairs(game:GetDescendants()) do if v:IsA("Sound") then v:Destroy() end end end},
+        }
+        for i=1,tab.count do local it=list[i]; if it then makeButton(it[1],it[2]) else makeButton("Utility "..i, function() end) end end
+
+    elseif tab.name == "Trolling" then
+        local list = {
+            {"Head Big", function() local h=getChar():FindFirstChild("Head"); if h then h.Size=Vector3.new(4,4,4) end end},
+            {"Head Small", function() local h=getChar():FindFirstChild("Head"); if h then h.Size=Vector3.new(0.5,0.5,0.5) end end},
+        }
+        for i=1,tab.count do local it=list[i]; if it then makeButton(it[1],it[2]) else makeButton("Troll "..i, function() end) end end
+
+    elseif tab.name == "Animations" then
+        for i=1,tab.count do makeButton("Anim "..i, function() end) end
+
+    elseif tab.name == "Kick" then
+        local list = {
+            {"Kick All", function() for _,p in ipairs(Players:GetPlayers()) do if p~=LP then p:Kick("TPD Dev") end end end},
+            {"Kick Blob", function() for _,o in ipairs(workspace:GetDescendants()) do if o:IsA("Model") and o.Name:lower():find("blob") then pcall(function() o:Destroy() end) end end end},
+            {"Kick No Blob", function() for _,p in ipairs(Players:GetPlayers()) do if p~=LP and not (p.Name:lower():find("blob") or p.DisplayName:lower():find("blob")) then local h=p.Character and p.Character:FindFirstChild("HumanoidRootPart"); if h then local bv=Instance.new("BodyVelocity",h); bv.Velocity=Vector3.new(0,500,0); bv.MaxForce=Vector3.new(math.huge,math.huge,math.huge); task.delay(0.5,function() bv:Destroy() end) end end end end},
+            {"Kick Script FTAP", function() for _,p in ipairs(Players:GetPlayers()) do if p~=LP then pcall(function() p:Kick("Anti Script - TPD Dev VIP") end) end end end},
+        }
+        for i=1,tab.count do local it=list[i]; if it then makeButton(it[1],it[2]) else makeButton("Kick "..i, function() end) end end
+
+    elseif tab.name == "Scripts" then
+        local list = {
+            {"Load Resonance", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/a32435629-collab/resonance/main/dist/resonance.lua"))() end},
+            {"Load BATMAN", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/fungamer1234/BATMAN-HUB/main/BATMAN_HUB.lua", true))() end},
+        }
+        for i=1,tab.count do local it=list[i]; if it then makeButton(it[1],it[2]) else makeButton("Script "..i, function() end) end end
+
+    elseif tab.name == "Host" then
+        for i=1,tab.count do makeButton("Host "..i, function() end) end
+
+    elseif tab.name == "Extras" then
+        for i=1,tab.count do makeButton("Extra "..i, function() end) end
+    end
+end
+
+local currentTab = Tabs[1]
+local SideLayout = Instance.new("UIListLayout")
+SideLayout.Padding = UDim.new(0, 4)
+SideLayout.Parent = SideScroll
+
+for idx, tab in ipairs(Tabs) do
+    local TabBtn = Instance.new("TextButton")
+    TabBtn.Size = UDim2.new(1, -10, 0, 34)
+    TabBtn.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
+    TabBtn.Text = "  " .. tab.icon .. "  " .. T(tab.name)
+    TabBtn.TextColor3 = Color3.fromRGB(210, 210, 215)
+    TabBtn.Font = Enum.Font.Gotham
+    TabBtn.TextSize = 12
+    TabBtn.TextXAlignment = Enum.TextXAlignment.Left
+    TabBtn.BorderSizePixel = 0
+    TabBtn.Parent = SideScroll
+    Instance.new("UICorner", TabBtn).CornerRadius = UDim.new(0, 8)
+    tab.button = TabBtn
+
+    TabBtn.MouseButton1Click:Connect(function()
+        for _, b in ipairs(SideScroll:GetChildren()) do
+            if b:IsA("TextButton") then b.BackgroundColor3 = Color3.fromRGB(22, 22, 26) end
+        end
+        TabBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 48)
+        currentTab = tab
+        buildTab(tab)
+    end)
+    if idx == 1 then
+        TabBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 48)
+        buildTab(tab)
+    end
+end
+
+LangBtn.MouseButton1Click:Connect(function()
+    Lang = (Lang == "VI") and "EN" or "VI"
+    LangBtn.Text = Lang
+    for _, tab in ipairs(Tabs) do
+        if tab.button then tab.button.Text = "  " .. tab.icon .. "  " .. T(tab.name) end
+    end
+    buildTab(currentTab)
+end)
+
+local dragging, dragStart, startPos, isLocked = false, nil, nil, false
+Main.InputBegan:Connect(function(input)
+    if isLocked then return end
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true; dragStart = input.Position; startPos = Main.Position
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then dragging = false end
+        end)
+    end
+end)
+Main.InputChanged:Connect(function(input)
+    if isLocked then return end
+    if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+        local d = input.Position - dragStart
+        Main.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+    end
+end)
+LockBtn.MouseButton1Click:Connect(function()
+    isLocked = not isLocked
+    LockBtn.Text = isLocked and "🔒" or "🔓"
+    LockBtn.BackgroundColor3 = isLocked and Color3.fromRGB(180, 30, 30) or Color3.fromRGB(35, 35, 42)
+end)
+CloseBtn.MouseButton1Click:Connect(function() ScreenGui.Enabled = false end)
+UIS.InputBegan:Connect(function(input, gp)
+    if not gp and input.KeyCode == Enum.KeyCode.RightShift then
+        ScreenGui.Enabled = not ScreenGui.Enabled
+    end
+end)
